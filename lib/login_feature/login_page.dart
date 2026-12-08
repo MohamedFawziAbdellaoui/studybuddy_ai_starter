@@ -30,6 +30,7 @@ class _LoginPageState extends State<LoginPage> {
                   hint: '************',
                   isPassword: true,
                 ),
+                TextButton(child: Text('Login',), onPressed : (){}),
               ],
             ),
           ),
