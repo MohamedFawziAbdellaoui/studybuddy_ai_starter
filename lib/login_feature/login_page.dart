@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class LoginPage extends StatefulWidget {
@@ -22,6 +23,15 @@ class _LoginPageState extends State<LoginPage> {
                   prefixIcon: Icons.email,
                   label: 'email',
                   hint: 'yourexample@email',
+                  validator: (value) {
+                    if (value == null) {
+                      return 'Email is required';
+                    }
+                    return null;
+                  },
+                  onSaved: (value) {
+                    var email = value;
+                  },
                 ),
                 const SizedBox(height: 16),
                 CustomInput(
@@ -29,7 +39,10 @@ class _LoginPageState extends State<LoginPage> {
                   label: 'password',
                   hint: '************',
                   isPassword: true,
+                  validator: (String? p1) {},
+                  onSaved: (String? p1) {},
                 ),
+                TextButton(child: Text('Login'), onPressed: () {}),
               ],
             ),
           ),
@@ -44,17 +57,23 @@ class CustomInput extends StatelessWidget {
   final String hint;
   final IconData prefixIcon;
   final bool isPassword;
+  final String? Function(String?) validator;
+  final void Function(String?) onSaved;
   const new({
     super.key,
     required this.hint,
     required this.label,
     required this.prefixIcon,
+    required this.validator,
+    required this.onSaved,
     this.isPassword = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      validator: validator,
+      onSaved: onSaved,
       obscureText: isPassword,
       decoration: InputDecoration(
         enabledBorder: OutlineInputBorder(
