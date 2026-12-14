@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "767034929333",
+    "project_id": "flutter-ipsas",
+    "storage_bucket": "flutter-ipsas.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:767034929333:android:a87015697476b15cc28efc",
+        "android_client_info": {
+          "package_name": "com.example.study_buddy_ai_starter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "767034929333-okhpe6m41160bcjbchpelh7stmsgoj91.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDOPSMIzDP4F28ZlZHdbVb23CPOE9AUlD0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "767034929333-okhpe6m41160bcjbchpelh7stmsgoj91.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "767034929333-172qhallkare5jc3mprr9jm5953auigf.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.studybuddy"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:767034929333:android:4a4ca845ca0a8c3cc28efc",
+        "android_client_info": {
+          "package_name": "com.example.studybuddy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "767034929333-okhpe6m41160bcjbchpelh7stmsgoj91.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDOPSMIzDP4F28ZlZHdbVb23CPOE9AUlD0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "767034929333-okhpe6m41160bcjbchpelh7stmsgoj91.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "767034929333-172qhallkare5jc3mprr9jm5953auigf.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.studybuddy"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
