@@ -1,30 +1,45 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:studybuddy/app.dart';
+import 'package:studybuddy/core/di/injection.dart';
+import 'package:studybuddy/core/router/app_router.dart';
+import 'package:studybuddy/features/auth/domain/usecases/get_current_user.dart';
+import 'package:studybuddy/features/auth/domain/usecases/watch_auth_state.dart';
+import 'package:studybuddy/features/auth/presentation/cubit/login_cubit.dart';
+import 'package:studybuddy/features/auth/presentation/cubit/login_state.dart';
 
-import 'package:study_buddy_ai_starter/main.dart';
+class MockWatchAuthState extends Mock implements WatchAuthState {}
+
+class MockGetCurrentUser extends Mock implements GetCurrentUser {}
+
+class MockLoginCubit extends MockCubit<LoginState> implements LoginCubit {}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  setUp(() async {
+    await sl.reset();
+    final watchAuthState = MockWatchAuthState();
+    final getCurrentUser = MockGetCurrentUser();
+    final loginCubit = MockLoginCubit();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    when(() => watchAuthState()).thenAnswer((_) => const Stream.empty());
+    when(() => getCurrentUser()).thenReturn(null);
+    when(() => loginCubit.state).thenReturn(const LoginState());
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    sl.registerFactory<LoginCubit>(() => loginCubit);
+    sl.registerLazySingleton(() => AppRouter(watchAuthState, getCurrentUser));
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  tearDown(() async {
+    await sl.reset();
+  });
+
+  testWidgets('StudyBuddyApp renders login page when signed out', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const StudyBuddyApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('StudyBuddy'), findsOneWidget);
   });
 }

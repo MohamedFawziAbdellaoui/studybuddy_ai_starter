@@ -1,4 +1,4 @@
-package com.example.study_buddy_ai_starter
+package com.example.studybuddy
 
 import io.flutter.embedding.android.FlutterActivity
 

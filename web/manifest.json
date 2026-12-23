@@ -1,6 +1,6 @@
 {
-    "name": "study_buddy_ai_starter",
-    "short_name": "study_buddy_ai_starter",
+    "name": "studybuddy",
+    "short_name": "studybuddy",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
